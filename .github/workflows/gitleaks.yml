@@ -1,0 +1,21 @@
+name: Gitleaks
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+  pull-requests: read  # gitleaks-action reads PR commits on pull_request events
+jobs:
+  gitleaks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4  # first-party; pin to a SHA to harden further
+        with:
+          fetch-depth: 0  # scan full history, not just the tip commit
+      - name: Gitleaks
+        uses: gitleaks/gitleaks-action@ff98106e4c7b2bc287b24eaf42907196329070c7  # v2.3.9 (SHA-pinned)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # GITLEAKS_LICENSE is REQUIRED for organization-owned repos (unset for personal repos).
+          # GITLEAKS_LICENSE: ${{ secrets.GITLEAKS_LICENSE }}
+          # Do NOT set GITLEAKS_EXIT_CODE=0 — the job must fail the build on findings.
