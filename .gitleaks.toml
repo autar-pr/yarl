@@ -1,0 +1,8 @@
+title = "gitleaks"
+
+[extend]
+useDefault = true
+
+# Add allowlist entries for known false positives, e.g.:
+# [[allowlist.regexes]]
+# regex = '''EXAMPLE_FAKE_KEY'''
